@@ -75,11 +75,11 @@ namespace MoziJegyfoglalas
             {
                 if (Foglalt[i] == false)
                 {
-                    Console.WriteLine($"{i+1}. hely O - ára {HelyAra(i)}");
+                    Console.WriteLine($"{i+1}. hely O - ára {HelyAra(i)} Ft");
                 }
                 else
                 {
-                    Console.WriteLine($"{i+1}. hely X - ára {HelyAra(i)}");
+                    Console.WriteLine($"{i+1}. hely X - ára {HelyAra(i)} Ft");
                 }
             }
 
@@ -98,7 +98,7 @@ namespace MoziJegyfoglalas
             {
                 if (Foglalt[bekert-1] == false)
                 {
-                    Console.WriteLine($"Sikeres foglalás! A jegyár: {HelyAra(bekert)}");
+                    Console.WriteLine($"Sikeres foglalás! A jegyár: {HelyAra(bekert)} Ft");
                     Foglalt[bekert-1] = true;
                 }
                 else
@@ -151,7 +151,31 @@ namespace MoziJegyfoglalas
         // 4. FELADAT – 25 pont
         private static void Statisztika()
         {
-            Console.WriteLine("TODO: foglalt/szabad helyek, bevétel és kihasználtság.");
+            //Console.WriteLine("TODO: foglalt/szabad helyek, bevétel és kihasználtság.");
+            int szabad = 0;
+            double foglalt = 0;
+            int bevetel = 0;
+            for(int i = 0; i < Foglalt.Length; i++)
+            {
+                if(Foglalt[i] == true)
+                {
+                    foglalt++;
+                    bevetel += HelyAra(i);
+                }
+                else
+                {
+                    szabad++;
+                }
+            }
+            Console.WriteLine($"A szabad helyek száma: {szabad} db");
+            Console.WriteLine($"A foglalt helyek száma: {foglalt} db");
+            Console.WriteLine($"A bevétel: {bevetel} Ft");
+            double szazalek = (foglalt / 20) * 100;
+            Console.WriteLine($"A kihasználtság {szazalek}%");
+            Console.ReadLine();
+            Console.Clear();
+            return;
+
         }
 
         // 5. FELADAT – 15 pont
