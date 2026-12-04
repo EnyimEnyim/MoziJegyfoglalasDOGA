@@ -96,7 +96,15 @@ namespace MoziJegyfoglalas
             int bekert = Convert.ToInt32(Console.ReadLine());
             if (bekert > 0 && bekert <= 20)
             {
-                Console.WriteLine("Jó a szám");
+                if (Foglalt[bekert-1] == false)
+                {
+                    Console.WriteLine($"Sikeres foglalás! A jegyár: {HelyAra(bekert)}");
+                    Foglalt[bekert-1] = true;
+                }
+                else
+                {
+                    Console.WriteLine("A választott hely már foglalt!");
+                }
                 Console.ReadLine();
                 Console.Clear();
                 return;
@@ -108,10 +116,6 @@ namespace MoziJegyfoglalas
                 Console.Clear();
                 return;
             }
-
-            
-            
-
         }
 
         // 3. FELADAT – 20 pont
