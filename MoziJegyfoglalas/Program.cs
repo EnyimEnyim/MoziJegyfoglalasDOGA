@@ -94,17 +94,22 @@ namespace MoziJegyfoglalas
             //Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
             Console.WriteLine("Adjon meg egy számot 1 és 20 között: ");
             int bekert = Convert.ToInt32(Console.ReadLine());
-            if (bekert <= 0)
+            if (bekert > 0 && bekert <= 20)
             {
-                Console.WriteLine("Érvénytelen szám!");
+                Console.WriteLine("Jó a szám");
+                Console.ReadLine();
+                Console.Clear();
                 return;
             }
-            else if(bekert > 20)
+            else
             {
-                Console.WriteLine("Érvénytelen szám!");
-                Console.WriteLine("Hello");
+                Console.WriteLine("Hibás érték!");
+                Console.ReadLine();
+                Console.Clear();
                 return;
             }
+
+            
             
 
         }
