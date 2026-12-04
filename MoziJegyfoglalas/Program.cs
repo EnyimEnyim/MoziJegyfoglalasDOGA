@@ -121,7 +121,31 @@ namespace MoziJegyfoglalas
         // 3. FELADAT – 20 pont
         private static void Lemondas()
         {
-            Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+            //Console.WriteLine("TODO: egy meglévő foglalás lemondása.");
+            Console.WriteLine("Adja meg a lemondani kívánt hely számát: ");
+            int bekert = Convert.ToInt32(Console.ReadLine());
+            if (bekert > 0 && bekert <= 20)
+            {
+                if (Foglalt[bekert - 1] == true)
+                {
+                    Console.WriteLine($"Sikeres helylemondás!");
+                    Foglalt[bekert - 1] = false;
+                }
+                else
+                {
+                    Console.WriteLine("A választott hely szabad ezálatl nem lehet lemondani");
+                }
+                Console.ReadLine();
+                Console.Clear();
+                return;              
+            }
+            else
+            {
+                Console.WriteLine("Hibás érték!");
+                Console.ReadLine();
+                Console.Clear();
+                return;
+            }
         }
 
         // 4. FELADAT – 25 pont
