@@ -102,6 +102,7 @@ namespace MoziJegyfoglalas
             else if(bekert > 20)
             {
                 Console.WriteLine("Érvénytelen szám!");
+                Console.WriteLine("Hello");
                 return;
             }
             
