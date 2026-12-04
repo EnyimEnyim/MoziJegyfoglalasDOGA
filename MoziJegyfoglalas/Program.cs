@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -8,10 +9,12 @@ namespace MoziJegyfoglalas
 {
     internal class Program
     {
+        private static bool[] Foglalt = new bool[20];
         static void Main(string[] args)
         {
 
             Console.OutputEncoding = Encoding.UTF8;
+
 
             while (true)
             {
@@ -67,13 +70,42 @@ namespace MoziJegyfoglalas
         // 1. FELADAT – 15 pont
         private static void HelyekKiirasa()
         {
-            Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
+            //Console.WriteLine("TODO: mind a 20 hely száma, O/X állapota és jegyára.");
+            for(int i = 0; i < Foglalt.Length; i++)
+            {
+                if (Foglalt[i] == false)
+                {
+                    Console.WriteLine($"{i+1}. hely O - ára {HelyAra(i)}");
+                }
+                else
+                {
+                    Console.WriteLine($"{i+1}. hely X - ára {HelyAra(i)}");
+                }
+            }
+
+
+            Console.ReadLine();
+            Console.Clear();
         }
 
         // 2. FELADAT – 25 pont
         private static void Foglalas()
         {
-            Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+            //Console.WriteLine("TODO: helyszám bekérése, ellenőrzése, foglalás.");
+            Console.WriteLine("Adjon meg egy számot 1 és 20 között: ");
+            int bekert = Convert.ToInt32(Console.ReadLine());
+            if (bekert <= 0)
+            {
+                Console.WriteLine("Érvénytelen szám!");
+                return;
+            }
+            else if(bekert > 20)
+            {
+                Console.WriteLine("Érvénytelen szám!");
+                return;
+            }
+            
+
         }
 
         // 3. FELADAT – 20 pont
